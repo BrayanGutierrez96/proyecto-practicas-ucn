@@ -1,13 +1,14 @@
 import {companyModel} from "../schemas/companies.model.js";
 
 export const getCompanies = async (req, res) => {
-    try {
-        const companies = await companyModel.find();
-        res.status(200).json(companies);
-    } catch (error) {
-        res.status(500).json({ message: "Error retrieving companies", error });
-    }
+  try {
+    const companies = await companyModel.find().select("name _id");
+    res.json(companies);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
 };
+
 export const createCompany = async (req, res) => {
     const { name, industry, location } = req.body; 
     try {

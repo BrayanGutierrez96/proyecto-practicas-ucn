@@ -7,8 +7,8 @@ const applicationSchema = new Schema(
     status: {
       type: String,
       enum: ["applied", "reviewed", "accepted", "rejected"],
-      default: "applied",
-    },
+      default: "applied"
+    }
   },
   { timestamps: true, versionKey: false }
 );
